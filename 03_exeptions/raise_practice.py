@@ -10,28 +10,28 @@
 # Error: Price cannot be negative
 # Error: Percent must be between 0 and 100
 
-# def apply_discount(price, percent):
-#     if price < 0:
-#         raise ValueError("Price cannot be negative")
-#     if percent < 0 or percent > 100:
-#         raise ValueError("Percent must be between 0 and 100")
+def apply_discount(price, percent):
+    if price < 0:
+        raise ValueError("Price cannot be negative")
+    if percent < 0 or percent > 100:
+        raise ValueError("Percent must be between 0 and 100")
 
-#     return price * (1 - percent / 100)
+    return price * (1 - percent / 100)
 
 
-# calls = [
-#     (100, 20),
-#     (-5, 10),
-#     (50, 150),
-# ]
+calls = [
+    (100, 20),
+    (-5, 10),
+    (50, 150),
+]
 
-# for price, percent in calls:
-#     try:
-#         new_price = apply_discount(price, percent)
-#     except ValueError as error:
-#         print(f"Error: {error}")
-#     else:
-#         print(f"New price: {new_price:.2f}")
+for price, percent in calls:
+    try:
+        new_price = apply_discount(price, percent)
+    except ValueError as error:
+        print(f"Error: {error}")
+    else:
+        print(f"New price: {new_price:.2f}")
 
 
 # Task 2: Write a function withdraw(balance, amount) that returns the new balance.
@@ -45,28 +45,28 @@
 # Error: Amount must be greater than 0
 # Error: Not enough money
 
-# def withdraw(balance, amount):
-#     if amount <= 0:
-#         raise ValueError("Amount must be greater than 0")
-#     if amount > balance:
-#         raise ValueError("Not enough money")
+def withdraw(balance, amount):
+    if amount <= 0:
+        raise ValueError("Amount must be greater than 0")
+    if amount > balance:
+        raise ValueError("Not enough money")
 
-#     return balance - amount
+    return balance - amount
 
 
-# calls = [
-#     (100, 30),
-#     (100, 0),
-#     (100, 250),
-# ]
+calls = [
+    (100, 30),
+    (100, 0),
+    (100, 250),
+]
 
-# for balance, amount in calls:
-#     try:
-#         new_balance = withdraw(balance, amount)
-#     except ValueError as error:
-#         print(f"Error: {error}")
-#     else:
-#         print(f"New balance: {new_balance}")
+for balance, amount in calls:
+    try:
+        new_balance = withdraw(balance, amount)
+    except ValueError as error:
+        print(f"Error: {error}")
+    else:
+        print(f"New balance: {new_balance}")
 
 
 # Task 3: Use this list:
@@ -82,29 +82,29 @@
 # Example input: tape     Expected output: tape costs 2.00
 # Example input: glue     Expected output: Error: Product not found
 
-# products = [
-#     {"name": "pen", "price": 1.5},
-#     {"name": "tape", "price": 2.0},
-#     {"name": "stapler", "price": 7.25},
-# ]
+products = [
+    {"name": "pen", "price": 1.5},
+    {"name": "tape", "price": 2.0},
+    {"name": "stapler", "price": 7.25},
+]
 
 
-# def find_product(products, name):
-#     for product in products:
-#         if product["name"] == name:
-#             return product
+def find_product(products, name):
+    for product in products:
+        if product["name"] == name:
+            return product
 
-#     raise ValueError("Product not found")
+    raise ValueError("Product not found")
 
 
-# product_name = input("Enter product name: ")
+product_name = input("Enter product name: ")
 
-# try:
-#     product = find_product(products, product_name)
-# except ValueError as error:
-#     print(f"Error: {error}")
-# else:
-#     print(f"{product['name']} costs {product['price']:.2f}")
+try:
+    product = find_product(products, product_name)
+except ValueError as error:
+    print(f"Error: {error}")
+else:
+    print(f"{product['name']} costs {product['price']:.2f}")
 
 
 # Task 4: Using withdraw from Task 2, start with a balance of 100.
@@ -118,30 +118,30 @@
 # Error: Amount must be greater than 0
 # New balance: 60
 
-# def withdraw(balance, amount):
-#     if amount <= 0:
-#         raise ValueError("Amount must be greater than 0")
-#     if amount > balance:
-#         raise ValueError("Not enough money")
+def withdraw(balance, amount):
+    if amount <= 0:
+        raise ValueError("Amount must be greater than 0")
+    if amount > balance:
+        raise ValueError("Not enough money")
 
-#     return balance - amount
+    return balance - amount
 
 
-# balance = 100
+balance = 100
 
-# while True:
-#     try:
-#         amount = int(input("Enter amount to withdraw: "))
-#         new_balance = withdraw(balance, amount)
-#     except ValueError as error:
-#         if str(error).startswith("invalid literal for int()"):
-#             print("Error: Please enter a whole number")
-#         else:
-#             print(f"Error: {error}")
-#     else:
-#         balance = new_balance
-#         print(f"New balance: {balance}")
-#         break
+while True:
+    try:
+        amount = int(input("Enter amount to withdraw: "))
+        new_balance = withdraw(balance, amount)
+    except ValueError as error:
+        if str(error).startswith("invalid literal for int()"):
+            print("Error: Please enter a whole number")
+        else:
+            print(f"Error: {error}")
+    else:
+        balance = new_balance
+        print(f"New balance: {balance}")
+        break
 
 # Task 5: The function below "handles" bad input by printing, instead of raising.
 # Run the code and see what happens. Then rewrite the function to raise ValueError,
