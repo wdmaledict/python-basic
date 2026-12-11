@@ -118,28 +118,20 @@ else:
 # Error: Amount must be greater than 0
 # New balance: 60
 
-def withdraw(balance, amount):
-    if amount <= 0:
-        raise ValueError("Amount must be greater than 0")
-    if amount > balance:
-        raise ValueError("Not enough money")
-
-    return balance - amount
-
-
 balance = 100
 
 while True:
     try:
         amount = int(input("Enter amount to withdraw: "))
-        new_balance = withdraw(balance, amount)
+    except ValueError:
+        print("Error: Please enter a whole number")
+        continue
+
+    try:
+        balance = withdraw(balance, amount)
     except ValueError as error:
-        if str(error).startswith("invalid literal for int()"):
-            print("Error: Please enter a whole number")
-        else:
-            print(f"Error: {error}")
+        print(f"Error: {error}")
     else:
-        balance = new_balance
         print(f"New balance: {balance}")
         break
 
